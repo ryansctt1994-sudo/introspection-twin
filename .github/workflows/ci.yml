@@ -1,9 +1,12 @@
 # Build + hostile suite + independent kernel replay, on every push and PR.
 # Daily: FRESH replay (library + Init + Lean from scratch, ~5 min on the author's machine).
 #
-# The replay record artifact names the exact commit and toolchain that passed. It is NOT
-# signed by this workflow. For a signed, commit-bound record, add GitHub artifact attestations
-# (actions/attest-build-provenance) once the repo's plan supports them.
+# The replay record artifact names the exact commit and toolchain that passed. When the replay
+# gate passes on a push or schedule run, the workflow also signs replay-record.txt with a GitHub
+# artifact attestation (Sigstore, keyless, bound to this repository, workflow and commit).
+# Verify a downloaded record with:
+#   gh attestation verify replay-record.txt --repo ryansctt1994-sudo/introspection-twin
+# An attestation says which workflow run produced the file. It is not independent reproduction.
 name: ci
 
 on:
@@ -11,6 +14,11 @@ on:
   pull_request:
   schedule:
     - cron: "47 15 * * *" # daily FRESH; deadlines in .github/replay-schedule.json
+
+permissions:
+  contents: read
+  id-token: write # keyless signing for the replay-record attestation
+  attestations: write
 
 jobs:
   build-and-replay:
@@ -51,10 +59,18 @@ jobs:
       - name: EARR principal-lineage proposal fixtures (not independent witnessing)
         run: python3 scripts/test_earr_lineage.py
 
-      - name: Install elan (toolchain comes from lean-toolchain)
+      - name: Install elan v4.2.4 (pinned release, checksum verified; toolchain from lean-toolchain)
+        env:
+          ELAN_VERSION: v4.2.4
+          ELAN_TARBALL_SHA256: 42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
+        shell: bash
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
-            | sh -s -- -y --default-toolchain none
+          set -euo pipefail
+          url="https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" "$url"
+          echo "${ELAN_TARBALL_SHA256}  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build library and run hostile suite (a wrong verdict fails the build)
@@ -89,6 +105,14 @@ jobs:
             # Absence denotes no recorded gate execution, not an inferred exit code.
             echo "REPLAY RECORD: NOT_RUN (no observed receipt was written)"
           fi
+
+      # Signs only a passing replay record. Pull requests are skipped because runs from forks get
+      # no signing token; push and schedule runs on this repository are attested.
+      - name: Attest passing replay record
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: replay-record.txt
 
       - uses: actions/upload-artifact@v4
         if: always()
