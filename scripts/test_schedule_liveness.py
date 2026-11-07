@@ -13,6 +13,9 @@ import check_schedule_liveness as checker
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / ".github/replay-schedule.json").read_text())
 DUE = checker.timestamp(POLICY["first_expected_at"])
+# State-machine fixtures use fixed 20/40-minute windows so they do not move when the
+# committed operational policy changes; the committed policy is tested separately below.
+FIXTURE = dict(POLICY, arrival_grace_seconds=1200, completion_grace_seconds=2400)
 
 
 class ScheduleLiveness(unittest.TestCase):
@@ -32,7 +35,7 @@ class ScheduleLiveness(unittest.TestCase):
         return run
 
     def verdict(self, minutes=42):
-        return checker.evaluate(POLICY, DUE, DUE + timedelta(minutes=minutes), self.observation)
+        return checker.evaluate(FIXTURE, DUE, DUE + timedelta(minutes=minutes), self.observation)
 
     def test_late_dispatch_preserves_separate_execution_timing(self):
         self.run_fixture(
@@ -128,6 +131,31 @@ class ScheduleLiveness(unittest.TestCase):
         lines = [line.strip() for line in workflow.splitlines() if "- cron:" in line]
         self.assertEqual(len(lines), 1)
         self.assertIn('"' + POLICY["cron_utc"] + '"', lines[0])
+
+    def test_committed_policy_accepts_observed_delivery_delay(self):
+        # 2026-11-23: the scheduled run was created 10 h 49 min 27 s after its slot,
+        # the largest delay observed from 2026-11-04 to 2026-11-24.
+        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=10, minutes=49, seconds=27)),
+                         updated_at=checker.iso(DUE + timedelta(hours=10, minutes=53, seconds=10)))
+        now = DUE + timedelta(hours=13, minutes=2)
+        self.assertEqual(checker.evaluate(POLICY, DUE, now, self.observation)["status"],
+                         "COMPLETED_ON_TIME")
+
+    def test_committed_policy_still_flags_beyond_window(self):
+        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=12, minutes=1)))
+        now = DUE + timedelta(hours=13, minutes=2)
+        self.assertEqual(checker.evaluate(POLICY, DUE, now, self.observation)["status"],
+                         "LATE_RUN")
+
+    def test_watchdog_runs_after_committed_completion_deadline(self):
+        cron = (ROOT / ".github/workflows/schedule-liveness.yml").read_text()
+        line = next(l for l in cron.splitlines() if "- cron:" in l)
+        minute, hour = line.split('"')[1].split()[:2]
+        slot_minute, slot_hour = POLICY["cron_utc"].split()[:2]
+        slot = int(slot_hour) * 60 + int(slot_minute)
+        watchdog = int(hour) * 60 + int(minute)
+        after = (watchdog - slot) % (24 * 60)
+        self.assertGreater(after * 60, POLICY["completion_grace_seconds"])
 
     def test_truncated_pagination_is_inconclusive_not_absence(self):
         def get(url):
