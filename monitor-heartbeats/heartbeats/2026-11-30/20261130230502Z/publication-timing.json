@@ -1,0 +1,16 @@
+{
+  "schema": "replay-monitor-publication-timing/1",
+  "execution_id": "20261130230502Z",
+  "intended_fire_time": null,
+  "actual_arrival_time": "2026-11-30T23:05:02Z",
+  "publication_integrated_at": "2026-11-30T23:07:05+00:00",
+  "publication_deadline_misses": [
+    {
+      "date": "2026-11-30",
+      "deadline": "2026-11-30T17:17:00Z",
+      "later_publication_does_not_erase_miss": true
+    }
+  ],
+  "original_invocation_slot_attribution": "UNKNOWN",
+  "recorded_at": "2026-11-30T23:07:06.630836+00:00"
+}

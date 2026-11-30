@@ -1,0 +1,32 @@
+{
+  "schema": "replay-monitor-heartbeat-publication/1",
+  "status": "VERIFIED_PUBLICATION",
+  "heartbeat_sha256": "886f799f89315acae9d4055c2569587de9bddae7892b0bed55995d63a9c87502",
+  "rekor_index": 4191998338,
+  "rekor_entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a8e8d41f2dc45617bd8eb85f37ee72b37db4926eda98c6669455f5eba34d54f35",
+  "rekor_integrated_time": 1796080025,
+  "rekor_integrated_at": "2026-11-30T23:07:05+00:00",
+  "readback_verified": true,
+  "publisher_public_key_sha256": "584ac012126b547a436d2fe27aff86a67ead99f56f66384d2498cd09c7b63c7f",
+  "observations": [
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log/publicKey",
+      "status": 200,
+      "observed_at": "2026-11-30T23:07:05.503787+00:00"
+    },
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log/entries",
+      "status": 201,
+      "observed_at": "2026-11-30T23:07:05.857954+00:00"
+    },
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a8e8d41f2dc45617bd8eb85f37ee72b37db4926eda98c6669455f5eba34d54f35",
+      "status": 200,
+      "observed_at": "2026-11-30T23:07:06.086591+00:00"
+    }
+  ],
+  "recorded_at_utc": "2026-11-30T23:07:06.087589+00:00",
+  "publication_proves_reported_arrival_time": false,
+  "same_owner_principal": true,
+  "independent_witnessing": false
+}

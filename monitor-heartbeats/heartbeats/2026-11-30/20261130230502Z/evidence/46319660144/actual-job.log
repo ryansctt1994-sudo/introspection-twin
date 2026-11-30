@@ -1,0 +1,440 @@
+﻿2026-11-29T22:46:46.6884918Z Current runner version: '2.338.2'
+2026-11-29T22:46:46.6911964Z ##[group]Runner Image Provisioner
+2026-11-29T22:46:46.6912932Z Hosted Compute Agent
+2026-11-29T22:46:46.6913556Z Version: 20261111.635
+2026-11-29T22:46:46.6914192Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T22:46:46.6915012Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T22:46:46.6915754Z Worker ID: {3be25226-2b67-43d8-8f79-667d2301ed92}
+2026-11-29T22:46:46.6916504Z Region: eastus2
+2026-11-29T22:46:46.6917075Z Cloud: Azure
+2026-11-29T22:46:46.6917613Z ##[endgroup]
+2026-11-29T22:46:46.6919608Z ##[group]Operating System
+2026-11-29T22:46:46.6920348Z Ubuntu
+2026-11-29T22:46:46.6921289Z 26.04.1
+2026-11-29T22:46:46.6921889Z LTS
+2026-11-29T22:46:46.6922409Z ##[endgroup]
+2026-11-29T22:46:46.6923034Z ##[group]Runner Image
+2026-11-29T22:46:46.6923698Z Image: ubuntu-26.04
+2026-11-29T22:46:46.6924269Z Version: 20261122.9.1
+2026-11-29T22:46:46.6925597Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T22:46:46.6927245Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T22:46:46.6928258Z ##[endgroup]
+2026-11-29T22:46:46.6929522Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T22:46:46.6931953Z Actions: read
+2026-11-29T22:46:46.6932563Z Contents: read
+2026-11-29T22:46:46.6933282Z Metadata: read
+2026-11-29T22:46:46.6933843Z ##[endgroup]
+2026-11-29T22:46:46.6936582Z Secret source: Actions
+2026-11-29T22:46:46.6937574Z Cache mode: write
+2026-11-29T22:46:46.6938632Z Prepare workflow directory
+2026-11-29T22:46:46.7271113Z Prepare all required actions
+2026-11-29T22:46:46.7318431Z Getting action download info
+2026-11-29T22:46:46.9187490Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T22:46:47.0194815Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T22:46:47.2086763Z Complete job name: observe
+2026-11-29T22:46:47.2962064Z ##[group]Run actions/checkout@v4
+2026-11-29T22:46:47.2962957Z with:
+2026-11-29T22:46:47.2963498Z   repository: ryansctt1994-sudo/introspection-twin
+2026-11-29T22:46:47.2967361Z   token: ***
+2026-11-29T22:46:47.2967830Z   ssh-strict: true
+2026-11-29T22:46:47.2968291Z   ssh-user: git
+2026-11-29T22:46:47.2968755Z   persist-credentials: true
+2026-11-29T22:46:47.2969264Z   clean: true
+2026-11-29T22:46:47.2969736Z   sparse-checkout-cone-mode: true
+2026-11-29T22:46:47.2970279Z   fetch-depth: 1
+2026-11-29T22:46:47.2970860Z   fetch-tags: false
+2026-11-29T22:46:47.2971326Z   show-progress: true
+2026-11-29T22:46:47.2971785Z   lfs: false
+2026-11-29T22:46:47.2972212Z   submodules: false
+2026-11-29T22:46:47.2972673Z   set-safe-directory: true
+2026-11-29T22:46:47.2973193Z   allow-unsafe-pr-checkout: false
+2026-11-29T22:46:47.2973988Z ##[endgroup]
+2026-11-29T22:46:47.6025542Z Syncing repository: ryansctt1994-sudo/introspection-twin
+2026-11-29T22:46:47.6029592Z ##[group]Getting Git version info
+2026-11-29T22:46:47.6031905Z Working directory is '/home/runner/work/introspection-twin/introspection-twin'
+2026-11-29T22:46:47.6034494Z [command]/usr/bin/git version
+2026-11-29T22:46:47.6035658Z git version 2.56.1
+2026-11-29T22:46:47.6052664Z ##[endgroup]
+2026-11-29T22:46:47.6069810Z Temporarily overriding HOME='/home/runner/work/_temp/b8c4163d-36b2-4393-82c0-7ff181916e6a' before making global git config changes
+2026-11-29T22:46:47.6073667Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T22:46:47.6076848Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/introspection-twin/introspection-twin
+2026-11-29T22:46:47.6150444Z Deleting the contents of '/home/runner/work/introspection-twin/introspection-twin'
+2026-11-29T22:46:47.6154883Z ##[group]Initializing the repository
+2026-11-29T22:46:47.6159841Z [command]/usr/bin/git init /home/runner/work/introspection-twin/introspection-twin
+2026-11-29T22:46:47.6303648Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T22:46:47.6306202Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T22:46:47.6308133Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T22:46:47.6309715Z hint: call:
+2026-11-29T22:46:47.6310599Z hint:
+2026-11-29T22:46:47.6311874Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T22:46:47.6313168Z hint:
+2026-11-29T22:46:47.6314370Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T22:46:47.6316294Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T22:46:47.6317830Z hint:
+2026-11-29T22:46:47.6318652Z hint: 	git branch -m <name>
+2026-11-29T22:46:47.6327437Z hint:
+2026-11-29T22:46:47.6330410Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T22:46:47.6332784Z Initialized empty Git repository in /home/runner/work/introspection-twin/introspection-twin/.git/
+2026-11-29T22:46:47.6336243Z [command]/usr/bin/git remote add origin https://github.com/ryansctt1994-sudo/introspection-twin
+2026-11-29T22:46:47.6392402Z ##[endgroup]
+2026-11-29T22:46:47.6396516Z ##[group]Disabling automatic garbage collection
+2026-11-29T22:46:47.6397981Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T22:46:47.6434605Z ##[endgroup]
+2026-11-29T22:46:47.6435616Z ##[group]Setting up auth
+2026-11-29T22:46:47.6442689Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T22:46:47.6483742Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T22:46:47.7087481Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T22:46:47.7130686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T22:46:47.7430034Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T22:46:47.7473986Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T22:46:47.7775361Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T22:46:47.7822526Z ##[endgroup]
+2026-11-29T22:46:47.7824482Z ##[group]Fetching the repository
+2026-11-29T22:46:47.7834071Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +74fb628459a98db44364b05d92539afd1efc8364:refs/remotes/origin/main
+2026-11-29T22:46:47.9930318Z From https://github.com/ryansctt1994-sudo/introspection-twin
+2026-11-29T22:46:47.9932378Z  * [new ref]         74fb628459a98db44364b05d92539afd1efc8364 -> origin/main
+2026-11-29T22:46:47.9938369Z ##[endgroup]
+2026-11-29T22:46:47.9947599Z ##[group]Determining the checkout info
+2026-11-29T22:46:47.9949411Z ##[endgroup]
+2026-11-29T22:46:47.9950178Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T22:46:48.0013656Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T22:46:48.0049792Z ##[group]Checking out the ref
+2026-11-29T22:46:48.0056286Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-29T22:46:48.0176055Z Switched to a new branch 'main'
+2026-11-29T22:46:48.0195984Z branch 'main' set up to track 'origin/main'.
+2026-11-29T22:46:48.0202363Z ##[endgroup]
+2026-11-29T22:46:48.0250699Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T22:46:48.0276200Z 74fb628459a98db44364b05d92539afd1efc8364
+2026-11-29T22:46:48.0553587Z ##[group]Run args=()
+2026-11-29T22:46:48.0554669Z [36;1margs=()[0m
+2026-11-29T22:46:48.0556159Z [36;1mif [[ -n "$EXPECTED_AT" ]]; then args+=(--expected-at "$EXPECTED_AT"); fi[0m
+2026-11-29T22:46:48.0558289Z [36;1mpython3 scripts/check_schedule_liveness.py "${args[@]}"[0m
+2026-11-29T22:46:48.0597877Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T22:46:48.0599349Z env:
+2026-11-29T22:46:48.0610319Z   GITHUB_TOKEN: ***
+2026-11-29T22:46:48.0611373Z   EXPECTED_AT: 
+2026-11-29T22:46:48.0612240Z ##[endgroup]
+2026-11-29T22:46:48.6048892Z {
+2026-11-29T22:46:48.6051276Z   "schema": "schedule-liveness-v1",
+2026-11-29T22:46:48.6053569Z   "repository": "ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6055836Z   "workflow_id": 374465172,
+2026-11-29T22:46:48.6057667Z   "expected_at": "2026-11-29T15:47:00Z",
+2026-11-29T22:46:48.6059751Z   "arrival_deadline": "2026-11-29T16:07:00Z",
+2026-11-29T22:46:48.6062250Z   "completion_deadline": "2026-11-29T16:27:00Z",
+2026-11-29T22:46:48.6064470Z   "observed_at": "2026-11-29T22:46:48Z",
+2026-11-29T22:46:48.6066482Z   "qualification": "NOT_ASSESSED",
+2026-11-29T22:46:48.6069054Z   "independence": "SAME_PRINCIPAL; no independent witness claimed",
+2026-11-29T22:46:48.6073163Z   "slot_attribution": "API creation-time window; verify trigger-record.json for exact cron",
+2026-11-29T22:46:48.6076524Z   "observation": {
+2026-11-29T22:46:48.6078106Z     "workflow": {
+2026-11-29T22:46:48.6079700Z       "id": 374465172,
+2026-11-29T22:46:48.6081578Z       "node_id": "W_kwDOU7F7ms4WUeKU",
+2026-11-29T22:46:48.6083622Z       "name": "ci",
+2026-11-29T22:46:48.6085424Z       "path": ".github/workflows/ci.yml",
+2026-11-29T22:46:48.6087639Z       "state": "active",
+2026-11-29T22:46:48.6089557Z       "created_at": "2026-10-04T08:30:38.000Z",
+2026-11-29T22:46:48.6091963Z       "updated_at": "2026-10-04T08:30:38.000Z",
+2026-11-29T22:46:48.6095661Z       "url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/workflows/374465172",
+2026-11-29T22:46:48.6101209Z       "html_url": "https://github.com/ryansctt1994-sudo/introspection-twin/blob/main/.github/workflows/ci.yml",
+2026-11-29T22:46:48.6106154Z       "badge_url": "https://github.com/ryansctt1994-sudo/introspection-twin/workflows/ci/badge.svg"
+2026-11-29T22:46:48.6109615Z     },
+2026-11-29T22:46:48.6111392Z     "runs": [
+2026-11-29T22:46:48.6113084Z       {
+2026-11-29T22:46:48.6114783Z         "id": 46316862583,
+2026-11-29T22:46:48.6116661Z         "name": "ci",
+2026-11-29T22:46:48.6118543Z         "node_id": "WFR_kwLOU7F7ms8AAAAKyLM8dw",
+2026-11-29T22:46:48.6121041Z         "head_branch": "main",
+2026-11-29T22:46:48.6123407Z         "head_sha": "74fb628459a98db44364b05d92539afd1efc8364",
+2026-11-29T22:46:48.6126028Z         "path": ".github/workflows/ci.yml",
+2026-11-29T22:46:48.6128337Z         "display_title": "ci",
+2026-11-29T22:46:48.6130383Z         "run_number": 155,
+2026-11-29T22:46:48.6132494Z         "event": "schedule",
+2026-11-29T22:46:48.6134515Z         "status": "completed",
+2026-11-29T22:46:48.6136579Z         "conclusion": "success",
+2026-11-29T22:46:48.6138762Z         "workflow_id": 374465172,
+2026-11-29T22:46:48.6141056Z         "check_suite_id": 125287247236,
+2026-11-29T22:46:48.6143595Z         "check_suite_node_id": "CS_kwDOU7F7ms8AAAAdK7OthA",
+2026-11-29T22:46:48.6147688Z         "url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583",
+2026-11-29T22:46:48.6153234Z         "html_url": "https://github.com/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583",
+2026-11-29T22:46:48.6156984Z         "pull_requests": [],
+2026-11-29T22:46:48.6159020Z         "created_at": "2026-11-29T22:16:29Z",
+2026-11-29T22:46:48.6161385Z         "updated_at": "2026-11-29T22:20:44Z",
+2026-11-29T22:46:48.6163502Z         "actor": {
+2026-11-29T22:46:48.6165240Z           "login": "ryansctt1994-sudo",
+2026-11-29T22:46:48.6167186Z           "id": 249354480,
+2026-11-29T22:46:48.6169034Z           "node_id": "U_kgDODtzY8A",
+2026-11-29T22:46:48.6172325Z           "avatar_url": "https://avatars.githubusercontent.com/u/249354480?v=4",
+2026-11-29T22:46:48.6175284Z           "gravatar_id": "",
+2026-11-29T22:46:48.6177612Z           "url": "https://api.github.com/users/ryansctt1994-sudo",
+2026-11-29T22:46:48.6180862Z           "html_url": "https://github.com/ryansctt1994-sudo",
+2026-11-29T22:46:48.6184271Z           "followers_url": "https://api.github.com/users/ryansctt1994-sudo/followers",
+2026-11-29T22:46:48.6188064Z           "following_url": "https://api.github.com/users/ryansctt1994-sudo/following{/other_user}",
+2026-11-29T22:46:48.6192409Z           "gists_url": "https://api.github.com/users/ryansctt1994-sudo/gists{/gist_id}",
+2026-11-29T22:46:48.6195376Z           "starred_url": "https://api.github.com/users/ryansctt1994-sudo/starred{/owner}{/repo}",
+2026-11-29T22:46:48.6198422Z           "subscriptions_url": "https://api.github.com/users/ryansctt1994-sudo/subscriptions",
+2026-11-29T22:46:48.6201525Z           "organizations_url": "https://api.github.com/users/ryansctt1994-sudo/orgs",
+2026-11-29T22:46:48.6204162Z           "repos_url": "https://api.github.com/users/ryansctt1994-sudo/repos",
+2026-11-29T22:46:48.6206816Z           "events_url": "https://api.github.com/users/ryansctt1994-sudo/events{/privacy}",
+2026-11-29T22:46:48.6209788Z           "received_events_url": "https://api.github.com/users/ryansctt1994-sudo/received_events",
+2026-11-29T22:46:48.6212337Z           "type": "User",
+2026-11-29T22:46:48.6213778Z           "user_view_type": "public",
+2026-11-29T22:46:48.6215309Z           "site_admin": false
+2026-11-29T22:46:48.6216706Z         },
+2026-11-29T22:46:48.6217949Z         "run_attempt": 1,
+2026-11-29T22:46:48.6219349Z         "referenced_workflows": [],
+2026-11-29T22:46:48.6221068Z         "run_started_at": "2026-11-29T22:16:29Z",
+2026-11-29T22:46:48.6222735Z         "triggering_actor": {
+2026-11-29T22:46:48.6224186Z           "login": "ryansctt1994-sudo",
+2026-11-29T22:46:48.6225710Z           "id": 249354480,
+2026-11-29T22:46:48.6227094Z           "node_id": "U_kgDODtzY8A",
+2026-11-29T22:46:48.6229078Z           "avatar_url": "https://avatars.githubusercontent.com/u/249354480?v=4",
+2026-11-29T22:46:48.6231323Z           "gravatar_id": "",
+2026-11-29T22:46:48.6233014Z           "url": "https://api.github.com/users/ryansctt1994-sudo",
+2026-11-29T22:46:48.6235057Z           "html_url": "https://github.com/ryansctt1994-sudo",
+2026-11-29T22:46:48.6237364Z           "followers_url": "https://api.github.com/users/ryansctt1994-sudo/followers",
+2026-11-29T22:46:48.6240507Z           "following_url": "https://api.github.com/users/ryansctt1994-sudo/following{/other_user}",
+2026-11-29T22:46:48.6243707Z           "gists_url": "https://api.github.com/users/ryansctt1994-sudo/gists{/gist_id}",
+2026-11-29T22:46:48.6246592Z           "starred_url": "https://api.github.com/users/ryansctt1994-sudo/starred{/owner}{/repo}",
+2026-11-29T22:46:48.6249594Z           "subscriptions_url": "https://api.github.com/users/ryansctt1994-sudo/subscriptions",
+2026-11-29T22:46:48.6252668Z           "organizations_url": "https://api.github.com/users/ryansctt1994-sudo/orgs",
+2026-11-29T22:46:48.6255269Z           "repos_url": "https://api.github.com/users/ryansctt1994-sudo/repos",
+2026-11-29T22:46:48.6257901Z           "events_url": "https://api.github.com/users/ryansctt1994-sudo/events{/privacy}",
+2026-11-29T22:46:48.6261041Z           "received_events_url": "https://api.github.com/users/ryansctt1994-sudo/received_events",
+2026-11-29T22:46:48.6263353Z           "type": "User",
+2026-11-29T22:46:48.6264734Z           "user_view_type": "public",
+2026-11-29T22:46:48.6266243Z           "site_admin": false
+2026-11-29T22:46:48.6267608Z         },
+2026-11-29T22:46:48.6269880Z         "jobs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583/jobs",
+2026-11-29T22:46:48.6273692Z         "logs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583/logs",
+2026-11-29T22:46:48.6277703Z         "check_suite_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/check-suites/125287247236",
+2026-11-29T22:46:48.6281933Z         "artifacts_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583/artifacts",
+2026-11-29T22:46:48.6286083Z         "cancel_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583/cancel",
+2026-11-29T22:46:48.6290081Z         "rerun_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583/rerun",
+2026-11-29T22:46:48.6293034Z         "previous_attempt_url": null,
+2026-11-29T22:46:48.6295684Z         "workflow_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/workflows/374465172",
+2026-11-29T22:46:48.6298324Z         "head_commit": {
+2026-11-29T22:46:48.6299813Z           "id": "74fb628459a98db44364b05d92539afd1efc8364",
+2026-11-29T22:46:48.6301900Z           "tree_id": "90a446a16066d34554ce0d4f3c38eefde8e69e7f",
+2026-11-29T22:46:48.6304101Z           "message": "Report schedule and execution timing separately (#16)",
+2026-11-29T22:46:48.6306159Z           "timestamp": "2026-11-13T14:38:19Z",
+2026-11-29T22:46:48.6307718Z           "author": {
+2026-11-29T22:46:48.6309090Z             "name": "ryansctt1994-sudo",
+2026-11-29T22:46:48.6310688Z             "email": "ryan.sctt1994@gmail.com"
+2026-11-29T22:46:48.6312477Z           },
+2026-11-29T22:46:48.6313724Z           "committer": {
+2026-11-29T22:46:48.6315077Z             "name": "GitHub",
+2026-11-29T22:46:48.6316549Z             "email": "noreply@github.com"
+2026-11-29T22:46:48.6318063Z           }
+2026-11-29T22:46:48.6319243Z         },
+2026-11-29T22:46:48.6320432Z         "repository": {
+2026-11-29T22:46:48.6322008Z           "id": 1404140442,
+2026-11-29T22:46:48.6323397Z           "node_id": "R_kgDOU7F7mg",
+2026-11-29T22:46:48.6324939Z           "name": "introspection-twin",
+2026-11-29T22:46:48.6326714Z           "full_name": "ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6328490Z           "private": false,
+2026-11-29T22:46:48.6329852Z           "owner": {
+2026-11-29T22:46:48.6331322Z             "login": "ryansctt1994-sudo",
+2026-11-29T22:46:48.6332882Z             "id": 249354480,
+2026-11-29T22:46:48.6334318Z             "node_id": "U_kgDODtzY8A",
+2026-11-29T22:46:48.6336328Z             "avatar_url": "https://avatars.githubusercontent.com/u/249354480?v=4",
+2026-11-29T22:46:48.6338411Z             "gravatar_id": "",
+2026-11-29T22:46:48.6340142Z             "url": "https://api.github.com/users/ryansctt1994-sudo",
+2026-11-29T22:46:48.6413709Z             "html_url": "https://github.com/ryansctt1994-sudo",
+2026-11-29T22:46:48.6416404Z             "followers_url": "https://api.github.com/users/ryansctt1994-sudo/followers",
+2026-11-29T22:46:48.6419343Z             "following_url": "https://api.github.com/users/ryansctt1994-sudo/following{/other_user}",
+2026-11-29T22:46:48.6422527Z             "gists_url": "https://api.github.com/users/ryansctt1994-sudo/gists{/gist_id}",
+2026-11-29T22:46:48.6425406Z             "starred_url": "https://api.github.com/users/ryansctt1994-sudo/starred{/owner}{/repo}",
+2026-11-29T22:46:48.6428475Z             "subscriptions_url": "https://api.github.com/users/ryansctt1994-sudo/subscriptions",
+2026-11-29T22:46:48.6431454Z             "organizations_url": "https://api.github.com/users/ryansctt1994-sudo/orgs",
+2026-11-29T22:46:48.6434043Z             "repos_url": "https://api.github.com/users/ryansctt1994-sudo/repos",
+2026-11-29T22:46:48.6436656Z             "events_url": "https://api.github.com/users/ryansctt1994-sudo/events{/privacy}",
+2026-11-29T22:46:48.6439586Z             "received_events_url": "https://api.github.com/users/ryansctt1994-sudo/received_events",
+2026-11-29T22:46:48.6442099Z             "type": "User",
+2026-11-29T22:46:48.6443526Z             "user_view_type": "public",
+2026-11-29T22:46:48.6445061Z             "site_admin": false
+2026-11-29T22:46:48.6446443Z           },
+2026-11-29T22:46:48.6448350Z           "html_url": "https://github.com/ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6452103Z           "description": "MIT Lean 4 introspection receipt lattice and read-only authority gate. Evolution of the local v0 twin. No AGPL import.",
+2026-11-29T22:46:48.6455312Z           "fork": false,
+2026-11-29T22:46:48.6457184Z           "url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6459956Z           "forks_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/forks",
+2026-11-29T22:46:48.6463303Z           "keys_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/keys{/key_id}",
+2026-11-29T22:46:48.6466875Z           "collaborators_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/collaborators{/collaborator}",
+2026-11-29T22:46:48.6470315Z           "teams_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/teams",
+2026-11-29T22:46:48.6473362Z           "hooks_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/hooks",
+2026-11-29T22:46:48.6476656Z           "issue_events_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues/events{/number}",
+2026-11-29T22:46:48.6479978Z           "events_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/events",
+2026-11-29T22:46:48.6483369Z           "assignees_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/assignees{/user}",
+2026-11-29T22:46:48.6486735Z           "branches_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/branches{/branch}",
+2026-11-29T22:46:48.6489819Z           "tags_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/tags",
+2026-11-29T22:46:48.6492942Z           "blobs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/blobs{/sha}",
+2026-11-29T22:46:48.6496176Z           "git_tags_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/tags{/sha}",
+2026-11-29T22:46:48.6499412Z           "git_refs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/refs{/sha}",
+2026-11-29T22:46:48.6502828Z           "trees_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/trees{/sha}",
+2026-11-29T22:46:48.6506066Z           "statuses_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/statuses/{sha}",
+2026-11-29T22:46:48.6509279Z           "languages_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/languages",
+2026-11-29T22:46:48.6512645Z           "stargazers_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/stargazers",
+2026-11-29T22:46:48.6515952Z           "contributors_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/contributors",
+2026-11-29T22:46:48.6519261Z           "subscribers_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/subscribers",
+2026-11-29T22:46:48.6522801Z           "subscription_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/subscription",
+2026-11-29T22:46:48.6526059Z           "commits_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/commits{/sha}",
+2026-11-29T22:46:48.6529377Z           "git_commits_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/commits{/sha}",
+2026-11-29T22:46:48.6532831Z           "comments_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/comments{/number}",
+2026-11-29T22:46:48.6536360Z           "issue_comment_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues/comments{/number}",
+2026-11-29T22:46:48.6539846Z           "contents_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/contents/{+path}",
+2026-11-29T22:46:48.6543309Z           "compare_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/compare/{base}...{head}",
+2026-11-29T22:46:48.6546643Z           "merges_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/merges",
+2026-11-29T22:46:48.6549821Z           "archive_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/{archive_format}{/ref}",
+2026-11-29T22:46:48.6553208Z           "downloads_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/downloads",
+2026-11-29T22:46:48.6556895Z           "issues_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues{/number}",
+2026-11-29T22:46:48.6561337Z           "pulls_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/pulls{/number}",
+2026-11-29T22:46:48.6564649Z           "milestones_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/milestones{/number}",
+2026-11-29T22:46:48.6568466Z           "notifications_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/notifications{?since,all,participating}",
+2026-11-29T22:46:48.6572290Z           "labels_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/labels{/name}",
+2026-11-29T22:46:48.6575434Z           "releases_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/releases{/id}",
+2026-11-29T22:46:48.6578603Z           "deployments_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/deployments"
+2026-11-29T22:46:48.6581006Z         },
+2026-11-29T22:46:48.6582206Z         "head_repository": {
+2026-11-29T22:46:48.6583558Z           "id": 1404140442,
+2026-11-29T22:46:48.6584934Z           "node_id": "R_kgDOU7F7mg",
+2026-11-29T22:46:48.6586437Z           "name": "introspection-twin",
+2026-11-29T22:46:48.6588142Z           "full_name": "ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6589862Z           "private": false,
+2026-11-29T22:46:48.6591327Z           "owner": {
+2026-11-29T22:46:48.6592638Z             "login": "ryansctt1994-sudo",
+2026-11-29T22:46:48.6594139Z             "id": 249354480,
+2026-11-29T22:46:48.6595522Z             "node_id": "U_kgDODtzY8A",
+2026-11-29T22:46:48.6597457Z             "avatar_url": "https://avatars.githubusercontent.com/u/249354480?v=4",
+2026-11-29T22:46:48.6599507Z             "gravatar_id": "",
+2026-11-29T22:46:48.6601985Z             "url": "https://api.github.com/users/ryansctt1994-sudo",
+2026-11-29T22:46:48.6604955Z             "html_url": "https://github.com/ryansctt1994-sudo",
+2026-11-29T22:46:48.6608159Z             "followers_url": "https://api.github.com/users/ryansctt1994-sudo/followers",
+2026-11-29T22:46:48.6612682Z             "following_url": "https://api.github.com/users/ryansctt1994-sudo/following{/other_user}",
+2026-11-29T22:46:48.6617089Z             "gists_url": "https://api.github.com/users/ryansctt1994-sudo/gists{/gist_id}",
+2026-11-29T22:46:48.6620057Z             "starred_url": "https://api.github.com/users/ryansctt1994-sudo/starred{/owner}{/repo}",
+2026-11-29T22:46:48.6623110Z             "subscriptions_url": "https://api.github.com/users/ryansctt1994-sudo/subscriptions",
+2026-11-29T22:46:48.6625775Z             "organizations_url": "https://api.github.com/users/ryansctt1994-sudo/orgs",
+2026-11-29T22:46:48.6628167Z             "repos_url": "https://api.github.com/users/ryansctt1994-sudo/repos",
+2026-11-29T22:46:48.6630636Z             "events_url": "https://api.github.com/users/ryansctt1994-sudo/events{/privacy}",
+2026-11-29T22:46:48.6633554Z             "received_events_url": "https://api.github.com/users/ryansctt1994-sudo/received_events",
+2026-11-29T22:46:48.6635722Z             "type": "User",
+2026-11-29T22:46:48.6637091Z             "user_view_type": "public",
+2026-11-29T22:46:48.6638573Z             "site_admin": false
+2026-11-29T22:46:48.6639933Z           },
+2026-11-29T22:46:48.6641793Z           "html_url": "https://github.com/ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6645053Z           "description": "MIT Lean 4 introspection receipt lattice and read-only authority gate. Evolution of the local v0 twin. No AGPL import.",
+2026-11-29T22:46:48.6647860Z           "fork": false,
+2026-11-29T22:46:48.6649823Z           "url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin",
+2026-11-29T22:46:48.6652701Z           "forks_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/forks",
+2026-11-29T22:46:48.6655585Z           "keys_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/keys{/key_id}",
+2026-11-29T22:46:48.6659124Z           "collaborators_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/collaborators{/collaborator}",
+2026-11-29T22:46:48.6662609Z           "teams_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/teams",
+2026-11-29T22:46:48.6665387Z           "hooks_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/hooks",
+2026-11-29T22:46:48.6668502Z           "issue_events_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues/events{/number}",
+2026-11-29T22:46:48.6671823Z           "events_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/events",
+2026-11-29T22:46:48.6675487Z           "assignees_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/assignees{/user}",
+2026-11-29T22:46:48.6678848Z           "branches_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/branches{/branch}",
+2026-11-29T22:46:48.6681948Z           "tags_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/tags",
+2026-11-29T22:46:48.6684825Z           "blobs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/blobs{/sha}",
+2026-11-29T22:46:48.6688025Z           "git_tags_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/tags{/sha}",
+2026-11-29T22:46:48.6691245Z           "git_refs_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/refs{/sha}",
+2026-11-29T22:46:48.6694338Z           "trees_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/trees{/sha}",
+2026-11-29T22:46:48.6697441Z           "statuses_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/statuses/{sha}",
+2026-11-29T22:46:48.6700510Z           "languages_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/languages",
+2026-11-29T22:46:48.6703647Z           "stargazers_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/stargazers",
+2026-11-29T22:46:48.6706780Z           "contributors_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/contributors",
+2026-11-29T22:46:48.6709956Z           "subscribers_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/subscribers",
+2026-11-29T22:46:48.6713221Z           "subscription_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/subscription",
+2026-11-29T22:46:48.6716394Z           "commits_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/commits{/sha}",
+2026-11-29T22:46:48.6719548Z           "git_commits_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/git/commits{/sha}",
+2026-11-29T22:46:48.6722872Z           "comments_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/comments{/number}",
+2026-11-29T22:46:48.6726250Z           "issue_comment_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues/comments{/number}",
+2026-11-29T22:46:48.6729596Z           "contents_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/contents/{+path}",
+2026-11-29T22:46:48.6733119Z           "compare_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/compare/{base}...{head}",
+2026-11-29T22:46:48.6736190Z           "merges_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/merges",
+2026-11-29T22:46:48.6739238Z           "archive_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/{archive_format}{/ref}",
+2026-11-29T22:46:48.6742821Z           "downloads_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/downloads",
+2026-11-29T22:46:48.6745865Z           "issues_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/issues{/number}",
+2026-11-29T22:46:48.6748892Z           "pulls_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/pulls{/number}",
+2026-11-29T22:46:48.6752485Z           "milestones_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/milestones{/number}",
+2026-11-29T22:46:48.6756116Z           "notifications_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/notifications{?since,all,participating}",
+2026-11-29T22:46:48.6759602Z           "labels_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/labels{/name}",
+2026-11-29T22:46:48.6762742Z           "releases_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/releases{/id}",
+2026-11-29T22:46:48.6765775Z           "deployments_url": "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/deployments"
+2026-11-29T22:46:48.6768020Z         }
+2026-11-29T22:46:48.6769150Z       }
+2026-11-29T22:46:48.6770262Z     ],
+2026-11-29T22:46:48.6771554Z     "complete": true,
+2026-11-29T22:46:48.6772802Z     "queries": [
+2026-11-29T22:46:48.6774796Z       "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/workflows/374465172",
+2026-11-29T22:46:48.6779309Z       "https://api.github.com/repos/ryansctt1994-sudo/introspection-twin/actions/workflows/374465172/runs?event=schedule&branch=main&created=2026-11-29T15%3A47%3A00Z..2026-11-29T22%3A46%3A48Z&per_page=100&page=1"
+2026-11-29T22:46:48.6783028Z     ]
+2026-11-29T22:46:48.6784150Z   },
+2026-11-29T22:46:48.6785319Z   "workflow_state": "active",
+2026-11-29T22:46:48.6786673Z   "run": {
+2026-11-29T22:46:48.6787806Z     "id": 46316862583,
+2026-11-29T22:46:48.6789783Z     "html_url": "https://github.com/ryansctt1994-sudo/introspection-twin/actions/runs/46316862583",
+2026-11-29T22:46:48.6792251Z     "head_sha": "74fb628459a98db44364b05d92539afd1efc8364",
+2026-11-29T22:46:48.6793902Z     "event": "schedule",
+2026-11-29T22:46:48.6795213Z     "run_attempt": 1,
+2026-11-29T22:46:48.6796503Z     "created_at": "2026-11-29T22:16:29Z",
+2026-11-29T22:46:48.6797979Z     "status": "completed",
+2026-11-29T22:46:48.6799329Z     "conclusion": "success"
+2026-11-29T22:46:48.6800622Z   },
+2026-11-29T22:46:48.6801903Z   "dispatch_lag_seconds": 23369.0,
+2026-11-29T22:46:48.6803374Z   "execution_duration_seconds": null,
+2026-11-29T22:46:48.6804972Z   "execution_duration_upper_bound_seconds": 255.0,
+2026-11-29T22:46:48.6806582Z   "queue_delay_seconds": 0.0,
+2026-11-29T22:46:48.6807946Z   "status": "LATE_RUN",
+2026-11-29T22:46:48.6809209Z   "exit_code": 1,
+2026-11-29T22:46:48.6811082Z   "policy_sha256": "b6f945f91fba991517b948fdbc29d7e8feed590e6d558f788ae690f165680f70"
+2026-11-29T22:46:48.6813099Z }
+2026-11-29T22:46:48.6826886Z ##[error]Process completed with exit code 1.
+2026-11-29T22:46:48.6922129Z ##[group]Run if [[ -s schedule-liveness.json ]]; then
+2026-11-29T22:46:48.6923602Z [36;1mif [[ -s schedule-liveness.json ]]; then[0m
+2026-11-29T22:46:48.6925076Z [36;1m  cat schedule-liveness.json >> "$GITHUB_STEP_SUMMARY"[0m
+2026-11-29T22:46:48.6926425Z [36;1melse[0m
+2026-11-29T22:46:48.6927796Z [36;1m  echo "INCONCLUSIVE: no liveness receipt produced" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-11-29T22:46:48.6929450Z [36;1m  exit 1[0m
+2026-11-29T22:46:48.6930295Z [36;1mfi[0m
+2026-11-29T22:46:48.6964716Z shell: /usr/bin/bash -e {0}
+2026-11-29T22:46:48.6965703Z ##[endgroup]
+2026-11-29T22:46:48.7405248Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T22:46:48.7406363Z with:
+2026-11-29T22:46:48.7407180Z   name: schedule-liveness
+2026-11-29T22:46:48.7408176Z   path: schedule-liveness.json
+2026-11-29T22:46:48.7409874Z   if-no-files-found: error
+2026-11-29T22:46:48.7411657Z   compression-level: 6
+2026-11-29T22:46:48.7412708Z   overwrite: false
+2026-11-29T22:46:48.7413616Z   include-hidden-files: false
+2026-11-29T22:46:48.7414613Z ##[endgroup]
+2026-11-29T22:46:48.9302449Z (node:2383) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T22:46:48.9305030Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T22:46:48.9347787Z With the provided path, there will be 1 file uploaded
+2026-11-29T22:46:48.9365975Z Artifact name is valid!
+2026-11-29T22:46:48.9369343Z Root directory input is valid!
+2026-11-29T22:46:49.1602027Z Beginning upload of artifact content to blob storage
+2026-11-29T22:46:49.1845107Z (node:2383) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T22:46:49.2285092Z Uploaded bytes 2501
+2026-11-29T22:46:49.2511514Z Finished uploading artifact content to blob storage!
+2026-11-29T22:46:49.2515395Z SHA256 digest of uploaded artifact zip is 3186493efb091a4bcfd244896fe32f43adc641017123b60a1803bb7e9aa72e40
+2026-11-29T22:46:49.2518457Z Finalizing artifact upload
+2026-11-29T22:46:49.5679814Z Artifact schedule-liveness.zip successfully finalized. Artifact ID 15333029276
+2026-11-29T22:46:49.5681788Z Artifact schedule-liveness has been successfully uploaded! Final size is 2501 bytes. Artifact ID is 15333029276
+2026-11-29T22:46:49.5686049Z Artifact download URL: https://github.com/ryansctt1994-sudo/introspection-twin/actions/runs/46319660144/artifacts/15333029276
+2026-11-29T22:46:49.5924269Z Post job cleanup.
+2026-11-29T22:46:49.6815993Z [command]/usr/bin/git version
+2026-11-29T22:46:49.6863444Z git version 2.56.1
+2026-11-29T22:46:49.6902314Z Temporarily overriding HOME='/home/runner/work/_temp/eca8ef4e-7fa0-4b01-b0fb-0ea325d0e7da' before making global git config changes
+2026-11-29T22:46:49.6904248Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T22:46:49.6908848Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/introspection-twin/introspection-twin
+2026-11-29T22:46:49.6952959Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T22:46:49.6990376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T22:46:49.7342538Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T22:46:49.7361317Z http.https://github.com/.extraheader
+2026-11-29T22:46:49.7376034Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T22:46:49.7422099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T22:46:49.7757047Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T22:46:49.7793360Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T22:46:49.8235181Z Cleaning up orphan processes
+2026-11-29T22:46:49.8621508Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

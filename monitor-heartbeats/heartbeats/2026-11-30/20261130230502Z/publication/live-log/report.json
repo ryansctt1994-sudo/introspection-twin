@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED_LIVE_CHECKPOINT_CONNECTION",
+  "reason_codes": [],
+  "checkpoint_sha256": "886f799f89315acae9d4055c2569587de9bddae7892b0bed55995d63a9c87502",
+  "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a8e8d41f2dc45617bd8eb85f37ee72b37db4926eda98c6669455f5eba34d54f35",
+  "bundled_tree_size": 4070094083,
+  "bundled_root": "d4b49e879b88b308517dbed25eeb85999f6c625a8ba2fd1a83b5467f0d921fdf",
+  "live_tree_size": 4070094094,
+  "live_root": "ab5cb1ff2c0afe173819f5d5448b9e4274f479894c1556d4cf7dcd07c2158edf",
+  "tree_id": "1193050959916656506",
+  "signed_live_checkpoint_verified": true,
+  "consistency_verified": true,
+  "proof_response_rootHash": "869258da941d0763918a5eea888f420d22f01d2b1e4a17cfde9056fb75ff8508",
+  "proof_root_policy": "Recompute both roots; compare signed checkpoints. Unsigned response rootHash is not an acceptance input.",
+  "schema": "rekor-live-checkpoint-audit/1",
+  "observations": [
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log/publicKey",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-30T23:07:06.330265+00:00"
+    },
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log?treeID=1193050959916656506",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-30T23:07:06.513673+00:00"
+    },
+    {
+      "url": "https://rekor.sigstore.dev/api/v1/log/proof?firstSize=4070094083&lastSize=4070094094&treeID=1193050959916656506",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-30T23:07:06.591002+00:00"
+    }
+  ],
+  "observed_at_utc": "2026-11-30T23:07:06.591266+00:00",
+  "independent_observer": false,
+  "route": "Direct Rekor HTTPS API, same principal",
+  "execution_or_compilation_proved": false,
+  "silicon_E3_1": "NOT_READY",
+  "full_TUF_chain_verified": false,
+  "production_authority_earned": false
+}
