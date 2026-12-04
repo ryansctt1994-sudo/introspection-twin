@@ -1,0 +1,18 @@
+{
+  "schema": "replay-monitor-publication-timing/1",
+  "execution_id": "20261204223541Z",
+  "intended_fire_time": null,
+  "actual_arrival_time": "2026-12-04T22:35:41Z",
+  "publication_integrated_at": "2026-12-04T22:43:26+00:00",
+  "latest_nominal_publication_deadline": "2026-12-04T17:17:00Z",
+  "publication_delay_after_latest_nominal_deadline_seconds": 19586,
+  "original_invocation_slot_attribution": "UNKNOWN",
+  "publication_deadline_misses": [
+    {
+      "date": "2026-12-04",
+      "deadline": "2026-12-04T17:17:00Z",
+      "later_publication_does_not_erase_miss": true
+    }
+  ],
+  "recorded_at": "2026-12-04T22:44:29.533293+00:00"
+}

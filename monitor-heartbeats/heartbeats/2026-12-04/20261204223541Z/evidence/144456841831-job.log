@@ -1,0 +1,367 @@
+﻿2026-12-03T17:31:49.9181357Z Current runner version: '2.338.2'
+2026-12-03T17:31:49.9223090Z ##[group]Runner Image Provisioner
+2026-12-03T17:31:49.9224654Z Hosted Compute Agent
+2026-12-03T17:31:49.9225732Z Version: 20261111.635
+2026-12-03T17:31:49.9226781Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T17:31:49.9228246Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T17:31:49.9229530Z Worker ID: {e59ca48b-56d6-41ac-9f51-8c71c99c0789}
+2026-12-03T17:31:49.9231011Z Region: westcentralus
+2026-12-03T17:31:49.9232341Z Cloud: Azure
+2026-12-03T17:31:49.9233435Z ##[endgroup]
+2026-12-03T17:31:49.9235866Z ##[group]Operating System
+2026-12-03T17:31:49.9237048Z Ubuntu
+2026-12-03T17:31:49.9238178Z 26.04.1
+2026-12-03T17:31:49.9239133Z LTS
+2026-12-03T17:31:49.9240046Z ##[endgroup]
+2026-12-03T17:31:49.9241218Z ##[group]Runner Image
+2026-12-03T17:31:49.9242739Z Image: ubuntu-26.04
+2026-12-03T17:31:49.9243926Z Version: 20261129.15.1
+2026-12-03T17:31:49.9246275Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T17:31:49.9249198Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T17:31:49.9251081Z ##[endgroup]
+2026-12-03T17:31:49.9253646Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T17:31:49.9256975Z Contents: read
+2026-12-03T17:31:49.9258578Z Metadata: read
+2026-12-03T17:31:49.9259622Z Packages: read
+2026-12-03T17:31:49.9260523Z ##[endgroup]
+2026-12-03T17:31:49.9264732Z Secret source: Actions
+2026-12-03T17:31:49.9266161Z Cache mode: write
+2026-12-03T17:31:49.9267877Z Prepare workflow directory
+2026-12-03T17:31:49.9668070Z Prepare all required actions
+2026-12-03T17:31:49.9744372Z Getting action download info
+2026-12-03T17:31:50.3983894Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T17:31:50.4972593Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T17:31:50.7100760Z Complete job name: build-and-replay
+2026-12-03T17:31:50.8182454Z ##[group]Run actions/checkout@v4
+2026-12-03T17:31:50.8183523Z with:
+2026-12-03T17:31:50.8184077Z   ref: 74fb628459a98db44364b05d92539afd1efc8364
+2026-12-03T17:31:50.8184824Z   repository: ryansctt1994-sudo/introspection-twin
+2026-12-03T17:31:50.8189160Z   token: ***
+2026-12-03T17:31:50.8189663Z   ssh-strict: true
+2026-12-03T17:31:50.8190148Z   ssh-user: git
+2026-12-03T17:31:50.8190642Z   persist-credentials: true
+2026-12-03T17:31:50.8191194Z   clean: true
+2026-12-03T17:31:50.8191840Z   sparse-checkout-cone-mode: true
+2026-12-03T17:31:50.8192456Z   fetch-depth: 1
+2026-12-03T17:31:50.8192953Z   fetch-tags: false
+2026-12-03T17:31:50.8193482Z   show-progress: true
+2026-12-03T17:31:50.8194046Z   lfs: false
+2026-12-03T17:31:50.8194521Z   submodules: false
+2026-12-03T17:31:50.8195034Z   set-safe-directory: true
+2026-12-03T17:31:50.8195599Z   allow-unsafe-pr-checkout: false
+2026-12-03T17:31:50.8196478Z ##[endgroup]
+2026-12-03T17:31:51.0966626Z Syncing repository: ryansctt1994-sudo/introspection-twin
+2026-12-03T17:31:51.0995802Z ##[group]Getting Git version info
+2026-12-03T17:31:51.0997422Z Working directory is '/home/runner/work/introspection-twin/introspection-twin'
+2026-12-03T17:31:51.0999608Z [command]/usr/bin/git version
+2026-12-03T17:31:51.1000626Z git version 2.56.1
+2026-12-03T17:31:51.1004100Z ##[endgroup]
+2026-12-03T17:31:51.1011387Z Temporarily overriding HOME='/home/runner/work/_temp/1547b2a9-6adc-4893-b414-e67891a01345' before making global git config changes
+2026-12-03T17:31:51.1014384Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T17:31:51.1016817Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/introspection-twin/introspection-twin
+2026-12-03T17:31:51.1079604Z Deleting the contents of '/home/runner/work/introspection-twin/introspection-twin'
+2026-12-03T17:31:51.1082808Z ##[group]Initializing the repository
+2026-12-03T17:31:51.1088569Z [command]/usr/bin/git init /home/runner/work/introspection-twin/introspection-twin
+2026-12-03T17:31:51.1186158Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T17:31:51.1188797Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T17:31:51.1190835Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T17:31:51.1192550Z hint: call:
+2026-12-03T17:31:51.1193352Z hint:
+2026-12-03T17:31:51.1194368Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T17:31:51.1195636Z hint:
+2026-12-03T17:31:51.1196851Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T17:31:51.1198789Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T17:31:51.1200462Z hint:
+2026-12-03T17:31:51.1201448Z hint: 	git branch -m <name>
+2026-12-03T17:31:51.1202761Z hint:
+2026-12-03T17:31:51.1204397Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T17:31:51.1207199Z Initialized empty Git repository in /home/runner/work/introspection-twin/introspection-twin/.git/
+2026-12-03T17:31:51.1219547Z [command]/usr/bin/git remote add origin https://github.com/ryansctt1994-sudo/introspection-twin
+2026-12-03T17:31:51.1279206Z ##[endgroup]
+2026-12-03T17:31:51.1281763Z ##[group]Disabling automatic garbage collection
+2026-12-03T17:31:51.1283345Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T17:31:51.1331497Z ##[endgroup]
+2026-12-03T17:31:51.1333404Z ##[group]Setting up auth
+2026-12-03T17:31:51.1361146Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T17:31:51.1407049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T17:31:51.1942549Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T17:31:51.1986133Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T17:31:51.2304115Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T17:31:51.2344596Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T17:31:51.2634813Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T17:31:51.2681219Z ##[endgroup]
+2026-12-03T17:31:51.2691153Z ##[group]Fetching the repository
+2026-12-03T17:31:51.2693273Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 74fb628459a98db44364b05d92539afd1efc8364
+2026-12-03T17:31:51.7006158Z From https://github.com/ryansctt1994-sudo/introspection-twin
+2026-12-03T17:31:51.7009730Z  * branch            74fb628459a98db44364b05d92539afd1efc8364 -> FETCH_HEAD
+2026-12-03T17:31:51.7014983Z ##[endgroup]
+2026-12-03T17:31:51.7016290Z ##[group]Determining the checkout info
+2026-12-03T17:31:51.7017776Z ##[endgroup]
+2026-12-03T17:31:51.7020553Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T17:31:51.7080851Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T17:31:51.7117579Z ##[group]Checking out the ref
+2026-12-03T17:31:51.7123643Z [command]/usr/bin/git checkout --progress --force 74fb628459a98db44364b05d92539afd1efc8364
+2026-12-03T17:31:51.7209997Z Note: switching to '74fb628459a98db44364b05d92539afd1efc8364'.
+2026-12-03T17:31:51.7211201Z 
+2026-12-03T17:31:51.7212826Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T17:31:51.7215851Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T17:31:51.7218733Z state without impacting any branches by switching back to a branch.
+2026-12-03T17:31:51.7220194Z 
+2026-12-03T17:31:51.7221771Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T17:31:51.7224286Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T17:31:51.7225360Z 
+2026-12-03T17:31:51.7226150Z   git switch -c <new-branch-name>
+2026-12-03T17:31:51.7227030Z 
+2026-12-03T17:31:51.7227947Z Or undo this operation with:
+2026-12-03T17:31:51.7228795Z 
+2026-12-03T17:31:51.7229622Z   git switch -
+2026-12-03T17:31:51.7230275Z 
+2026-12-03T17:31:51.7231889Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T17:31:51.7233378Z 
+2026-12-03T17:31:51.7234760Z HEAD is now at 74fb628 Report schedule and execution timing separately (#16)
+2026-12-03T17:31:51.7239519Z ##[endgroup]
+2026-12-03T17:31:51.7275912Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T17:31:51.7305610Z 74fb628459a98db44364b05d92539afd1efc8364
+2026-12-03T17:31:51.7603744Z ##[group]Run python3 - <<'PY'
+2026-12-03T17:31:51.7605145Z [36;1mpython3 - <<'PY'[0m
+2026-12-03T17:31:51.7606431Z [36;1mimport json, os, pathlib[0m
+2026-12-03T17:31:51.7608008Z [36;1mrecord = {key: os.environ.get(key, "") for key in ([0m
+2026-12-03T17:31:51.7610160Z [36;1m    "TRIGGER_EVENT", "TRIGGER_CRON", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",[0m
+2026-12-03T17:31:51.7612275Z [36;1m    "GITHUB_SHA", "GITHUB_REF")}[0m
+2026-12-03T17:31:51.7613782Z [36;1mtext = json.dumps(record, indent=2) + "\n"[0m
+2026-12-03T17:31:51.7615584Z [36;1mpathlib.Path("trigger-record.json").write_text(text)[0m
+2026-12-03T17:31:51.7617281Z [36;1mprint(text, end="")[0m
+2026-12-03T17:31:51.7618459Z [36;1mPY[0m
+2026-12-03T17:31:51.7657011Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:31:51.7658222Z env:
+2026-12-03T17:31:51.7659186Z   TRIGGER_EVENT: schedule
+2026-12-03T17:31:51.7660360Z   TRIGGER_CRON: 47 15 * * *
+2026-12-03T17:31:51.7661669Z ##[endgroup]
+2026-12-03T17:31:51.7970296Z {
+2026-12-03T17:31:51.7972373Z   "TRIGGER_EVENT": "schedule",
+2026-12-03T17:31:51.7974292Z   "TRIGGER_CRON": "47 15 * * *",
+2026-12-03T17:31:51.7975762Z   "GITHUB_RUN_ID": "47163419293",
+2026-12-03T17:31:51.7977267Z   "GITHUB_RUN_ATTEMPT": "1",
+2026-12-03T17:31:51.7978914Z   "GITHUB_SHA": "74fb628459a98db44364b05d92539afd1efc8364",
+2026-12-03T17:31:51.7980761Z   "GITHUB_REF": "refs/heads/main"
+2026-12-03T17:31:51.7982290Z }
+2026-12-03T17:31:51.8179076Z ##[group]Run python3 scripts/test_schedule_liveness.py
+2026-12-03T17:31:51.8180851Z [36;1mpython3 scripts/test_schedule_liveness.py[0m
+2026-12-03T17:31:51.8216977Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:31:51.8218077Z ##[endgroup]
+2026-12-03T17:31:51.9641120Z ...................
+2026-12-03T17:31:51.9643539Z ----------------------------------------------------------------------
+2026-12-03T17:31:51.9645606Z Ran 19 tests in 0.005s
+2026-12-03T17:31:51.9646413Z 
+2026-12-03T17:31:51.9646968Z OK
+2026-12-03T17:31:51.9897685Z ##[group]Run bash scripts/test_ci_replay_gate.sh
+2026-12-03T17:31:51.9899325Z [36;1mbash scripts/test_ci_replay_gate.sh[0m
+2026-12-03T17:31:51.9937792Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T17:31:51.9939295Z ##[endgroup]
+2026-12-03T17:31:52.0481062Z POSITIVE CONTROL ACCEPTED: pass
+2026-12-03T17:31:52.0682586Z NEGATIVE CONTROL REJECTED: empty (FAILED)
+2026-12-03T17:31:52.0883206Z NEGATIVE CONTROL REJECTED: error (FAILED)
+2026-12-03T17:31:52.1097091Z NEGATIVE CONTROL REJECTED: fake_pass (FAILED)
+2026-12-03T17:31:52.1326457Z NEGATIVE CONTROL REJECTED: trailing_line (FAILED)
+2026-12-03T17:31:52.1553707Z NEGATIVE CONTROL REJECTED: substr (FAILED)
+2026-12-03T17:31:52.1777789Z NEGATIVE CONTROL REJECTED: empty (FAILED)
+2026-12-03T17:31:52.1975717Z NEGATIVE CONTROL REJECTED: missing_script (NOT_RUN)
+2026-12-03T17:31:52.2494517Z REPLAY GATE CONTROLS: PASS
+2026-12-03T17:31:52.2600221Z ##[group]Run bash scripts/test_checker_logging.sh
+2026-12-03T17:31:52.2602028Z [36;1mbash scripts/test_checker_logging.sh[0m
+2026-12-03T17:31:52.2639802Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T17:31:52.2641288Z ##[endgroup]
+2026-12-03T17:31:52.7362747Z CHECKER DIAGNOSTIC CONTROLS: PASS (mock checker; not kernel evidence)
+2026-12-03T17:31:52.7460875Z ##[group]Run python3 scripts/test_earr_lineage.py
+2026-12-03T17:31:52.7462599Z [36;1mpython3 scripts/test_earr_lineage.py[0m
+2026-12-03T17:31:52.7500160Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:31:52.7501209Z ##[endgroup]
+2026-12-03T17:31:52.8061111Z ...........
+2026-12-03T17:31:52.8063258Z ----------------------------------------------------------------------
+2026-12-03T17:31:52.8065433Z Ran 11 tests in 0.000s
+2026-12-03T17:31:52.8066325Z 
+2026-12-03T17:31:52.8066861Z OK
+2026-12-03T17:31:52.8237662Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+2026-12-03T17:31:52.8240384Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \[0m
+2026-12-03T17:31:52.8242655Z [36;1m  | sh -s -- -y --default-toolchain none[0m
+2026-12-03T17:31:52.8244019Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-03T17:31:52.8282034Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:31:52.8283087Z ##[endgroup]
+2026-12-03T17:31:52.9279619Z info: downloading installer
+2026-12-03T17:31:53.3927162Z ##[group]Run set -euo pipefail
+2026-12-03T17:31:53.3928314Z [36;1mset -euo pipefail[0m
+2026-12-03T17:31:53.3929369Z [36;1mlake build 2>&1 | tee build.log[0m
+2026-12-03T17:31:53.3930950Z [36;1m! grep -q '^warning' build.log || { echo "warnings are failures"; exit 1; }[0m
+2026-12-03T17:31:53.3974113Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T17:31:53.3975452Z ##[endgroup]
+2026-12-03T17:31:53.9518425Z info: downloading https://releases.lean-lang.org/lean4/v4.22.0/lean-4.22.0-linux.tar.zst
+2026-12-03T17:31:57.8931076Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.22.0
+2026-12-03T17:32:03.0514103Z ✔ [2/15] Built IntrospectionTwin.Twin.Observation
+2026-12-03T17:32:03.3543369Z ✔ [3/15] Built IntrospectionTwin.Witness
+2026-12-03T17:32:03.4517920Z ✔ [4/15] Built IntrospectionTwin.Twin.Bounds
+2026-12-03T17:32:04.4533131Z ✔ [5/15] Built IntrospectionTwin.Receipt
+2026-12-03T17:32:05.1555148Z ✔ [6/15] Built IntrospectionTwin.Gate
+2026-12-03T17:32:05.7552415Z ✔ [7/15] Built IntrospectionTwin.Admit
+2026-12-03T17:32:06.3549626Z ✔ [8/15] Built IntrospectionTwin.Twin.State
+2026-12-03T17:32:06.8553727Z ✔ [9/15] Built IntrospectionTwin
+2026-12-03T17:32:07.3551491Z ✔ [11/15] Built Test.FreshReplayRoot
+2026-12-03T17:32:07.4574235Z ✔ [12/15] Built Test.Harness
+2026-12-03T17:32:08.0549865Z ✔ [13/15] Built Test.NativeDecide
+2026-12-03T17:32:08.2554114Z ✔ [14/15] Built Test.Hostile
+2026-12-03T17:32:08.2555444Z Build completed successfully.
+2026-12-03T17:32:08.2959842Z ##[group]Run tag="$(sed 's/.*://' lean-toolchain)"          # leanprover/lean4:v4.22.0 -> v4.22.0
+2026-12-03T17:32:08.2960947Z [36;1mtag="$(sed 's/.*://' lean-toolchain)"          # leanprover/lean4:v4.22.0 -> v4.22.0[0m
+2026-12-03T17:32:08.2962216Z [36;1mgit clone --depth 1 --branch "$tag" https://github.com/leanprover/lean4checker /tmp/lean4checker[0m
+2026-12-03T17:32:08.2963215Z [36;1m(cd /tmp/lean4checker && lake build lean4checker)[0m
+2026-12-03T17:32:08.3007605Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:32:08.3008064Z ##[endgroup]
+2026-12-03T17:32:08.4032940Z Cloning into '/tmp/lean4checker'...
+2026-12-03T17:32:09.1497611Z Note: switching to '0531c5e62c6bbc21af6c8b4adc2a16d201bf8b65'.
+2026-12-03T17:32:09.1498739Z 
+2026-12-03T17:32:09.1499620Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T17:32:09.1501087Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T17:32:09.1502609Z state without impacting any branches by switching back to a branch.
+2026-12-03T17:32:09.1503325Z 
+2026-12-03T17:32:09.1503779Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T17:32:09.1504964Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T17:32:09.1505588Z 
+2026-12-03T17:32:09.1505859Z   git switch -c <new-branch-name>
+2026-12-03T17:32:09.1506296Z 
+2026-12-03T17:32:09.1506844Z Or undo this operation with:
+2026-12-03T17:32:09.1507273Z 
+2026-12-03T17:32:09.1507516Z   git switch -
+2026-12-03T17:32:09.1507814Z 
+2026-12-03T17:32:09.1508309Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T17:32:09.1509103Z 
+2026-12-03T17:32:09.5483990Z ✔ [2/8] Built Lean4Checker.Lean
+2026-12-03T17:32:09.7479693Z ✔ [3/8] Built Lean4Checker.Lean:c.o
+2026-12-03T17:32:10.1484451Z ✔ [4/8] Built Lean4Checker.Replay
+2026-12-03T17:32:10.7492804Z ✔ [5/8] Built Main
+2026-12-03T17:32:11.1497882Z ✔ [6/8] Built Lean4Checker.Replay:c.o
+2026-12-03T17:32:11.5502064Z ✔ [7/8] Built Main:c.o
+2026-12-03T17:32:11.9527161Z ✔ [8/8] Built lean4checker:exe
+2026-12-03T17:32:11.9530760Z Build completed successfully.
+2026-12-03T17:32:11.9632636Z ##[group]Run bash scripts/ci_replay_gate.sh scripts/check_kernel_replay.sh replay.log replay-record.txt
+2026-12-03T17:32:11.9633494Z [36;1mbash scripts/ci_replay_gate.sh scripts/check_kernel_replay.sh replay.log replay-record.txt[0m
+2026-12-03T17:32:11.9667536Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T17:32:11.9667957Z env:
+2026-12-03T17:32:11.9668291Z   LEAN4CHECKER: /tmp/lean4checker/.lake/build/bin/lean4checker
+2026-12-03T17:32:11.9668706Z   FRESH: 1
+2026-12-03T17:32:11.9668936Z ##[endgroup]
+2026-12-03T17:32:12.7853153Z Honest modules (must replay):
+2026-12-03T17:32:12.7854061Z   checker stdout+stderr: IntrospectionTwin.Admit
+2026-12-03T17:32:13.4346467Z 
+2026-12-03T17:32:13.4347012Z   replay ok      IntrospectionTwin.Admit
+2026-12-03T17:32:13.4347598Z   checker stdout+stderr: IntrospectionTwin.Gate
+2026-12-03T17:32:14.1127281Z 
+2026-12-03T17:32:14.1128089Z   replay ok      IntrospectionTwin.Gate
+2026-12-03T17:32:14.1129041Z   checker stdout+stderr: IntrospectionTwin.Receipt
+2026-12-03T17:32:14.7871362Z 
+2026-12-03T17:32:14.7872119Z   replay ok      IntrospectionTwin.Receipt
+2026-12-03T17:32:14.7873020Z   checker stdout+stderr: IntrospectionTwin.Twin.Bounds
+2026-12-03T17:32:15.2001976Z 
+2026-12-03T17:32:15.2002710Z   replay ok      IntrospectionTwin.Twin.Bounds
+2026-12-03T17:32:15.2003450Z   checker stdout+stderr: IntrospectionTwin.Twin.Observation
+2026-12-03T17:32:15.6321169Z 
+2026-12-03T17:32:15.6322055Z   replay ok      IntrospectionTwin.Twin.Observation
+2026-12-03T17:32:15.6322964Z   checker stdout+stderr: IntrospectionTwin.Twin.State
+2026-12-03T17:32:16.1074648Z 
+2026-12-03T17:32:16.1075297Z   replay ok      IntrospectionTwin.Twin.State
+2026-12-03T17:32:16.1076005Z   checker stdout+stderr: IntrospectionTwin.Witness
+2026-12-03T17:32:16.7627598Z 
+2026-12-03T17:32:16.7628267Z   replay ok      IntrospectionTwin.Witness
+2026-12-03T17:32:16.7629005Z   checker stdout+stderr: Test.FreshReplayRoot
+2026-12-03T17:32:17.3895509Z 
+2026-12-03T17:32:17.3896166Z   replay ok      Test.FreshReplayRoot
+2026-12-03T17:32:17.3896877Z   checker stdout+stderr: Test.Harness
+2026-12-03T17:32:18.0402661Z 
+2026-12-03T17:32:18.0403238Z   replay ok      Test.Harness
+2026-12-03T17:32:18.0403800Z   checker stdout+stderr: Test.Hostile
+2026-12-03T17:32:18.6984493Z 
+2026-12-03T17:32:18.6985090Z   replay ok      Test.Hostile
+2026-12-03T17:32:18.6985843Z   checker stdout+stderr: IntrospectionTwin
+2026-12-03T17:32:21.0693668Z 
+2026-12-03T17:32:21.0694413Z   replay ok      IntrospectionTwin
+2026-12-03T17:32:21.0696376Z Poisoned modules (must be refused):
+2026-12-03T17:32:21.0696743Z   checker stdout+stderr: Bypass.KernelBypass
+2026-12-03T17:32:21.7212166Z lean4checker found a problem in Bypass.KernelBypass
+2026-12-03T17:32:21.7213084Z uncaught exception: (kernel) declaration type mismatch, 'bypass_false' has type
+2026-12-03T17:32:21.7213855Z   True
+2026-12-03T17:32:21.7214222Z but it is expected to have type
+2026-12-03T17:32:21.7214659Z   False
+2026-12-03T17:32:21.7215150Z   refused ok     Bypass.KernelBypass  ('bypass_false' has type)
+2026-12-03T17:32:21.7219558Z   checker stdout+stderr: Test.NativeDecide
+2026-12-03T17:32:22.3641928Z lean4checker found a problem in Test.NativeDecide
+2026-12-03T17:32:22.3642951Z uncaught exception: (kernel) (interpreter) unknown declaration 'hostile_lie._nativeDecide_1_1'
+2026-12-03T17:32:22.3644068Z   refused ok     Test.NativeDecide  (_nativeDecide_)
+2026-12-03T17:32:22.3646243Z Fresh checker stdout+stderr: Test.FreshReplayRoot
+2026-12-03T17:36:21.2823082Z fresh_checker_exit_status: 0
+2026-12-03T17:36:21.2823557Z fresh_log_tee_exit_status: 0
+2026-12-03T17:36:21.2823960Z   fresh replay ok IntrospectionTwin (+ all dependencies)
+2026-12-03T17:36:21.2824337Z KERNEL REPLAY: PASS
+2026-12-03T17:36:21.2977237Z REPLAY GATE: PASS
+2026-12-03T17:36:21.3029726Z ##[group]Run if [[ -s replay-record.txt ]]; then
+2026-12-03T17:36:21.3030200Z [36;1mif [[ -s replay-record.txt ]]; then[0m
+2026-12-03T17:36:21.3030516Z [36;1m  cat replay-record.txt[0m
+2026-12-03T17:36:21.3030775Z [36;1melse[0m
+2026-12-03T17:36:21.3031113Z [36;1m  # Absence denotes no recorded gate execution, not an inferred exit code.[0m
+2026-12-03T17:36:21.3031907Z [36;1m  echo "REPLAY RECORD: NOT_RUN (no observed receipt was written)"[0m
+2026-12-03T17:36:21.3032308Z [36;1mfi[0m
+2026-12-03T17:36:21.3064564Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T17:36:21.3064935Z ##[endgroup]
+2026-12-03T17:36:21.3148165Z schema: ci-replay-observed-v1
+2026-12-03T17:36:21.3149871Z commit: 74fb628459a98db44364b05d92539afd1efc8364
+2026-12-03T17:36:21.3150498Z tree: 90a446a16066d34554ce0d4f3c38eefde8e69e7f
+2026-12-03T17:36:21.3151023Z toolchain: leanprover/lean4:v4.22.0
+2026-12-03T17:36:21.3151398Z fresh_requested: true
+2026-12-03T17:36:21.3152002Z fresh_verified: true
+2026-12-03T17:36:21.3152262Z replay_exit_status: 0
+2026-12-03T17:36:21.3152509Z tee_exit_status: 0
+2026-12-03T17:36:21.3152750Z observed_status: PASS
+2026-12-03T17:36:21.3153030Z last_replay_log_line: KERNEL REPLAY: PASS
+2026-12-03T17:36:21.3212269Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T17:36:21.3212787Z with:
+2026-12-03T17:36:21.3213038Z   name: replay-record
+2026-12-03T17:36:21.3213472Z   path: trigger-record.json
+replay-record.txt
+replay.log
+fresh-replay-output.txt
+build.log
+
+2026-12-03T17:36:21.3213971Z   if-no-files-found: warn
+2026-12-03T17:36:21.3214216Z   compression-level: 6
+2026-12-03T17:36:21.3214440Z   overwrite: false
+2026-12-03T17:36:21.3214668Z   include-hidden-files: false
+2026-12-03T17:36:21.3214909Z ##[endgroup]
+2026-12-03T17:36:21.5057206Z (node:3207) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T17:36:21.5059258Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T17:36:21.5293948Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T17:36:21.5301799Z The least common ancestor is /home/runner/work/introspection-twin/introspection-twin. This will be the root directory of the artifact
+2026-12-03T17:36:21.5303183Z With the provided path, there will be 5 files uploaded
+2026-12-03T17:36:21.5304336Z Artifact name is valid!
+2026-12-03T17:36:21.5304931Z Root directory input is valid!
+2026-12-03T17:36:21.8789054Z Beginning upload of artifact content to blob storage
+2026-12-03T17:36:21.9089159Z (node:3207) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T17:36:22.1150701Z Uploaded bytes 1786
+2026-12-03T17:36:22.1756280Z Finished uploading artifact content to blob storage!
+2026-12-03T17:36:22.1757679Z SHA256 digest of uploaded artifact zip is 78ff9aa06d7f5c3fb485c6b9dd4c8fdcce27469c66b651166d0c4e5872eab0ea
+2026-12-03T17:36:22.1759328Z Finalizing artifact upload
+2026-12-03T17:36:22.6686507Z Artifact replay-record.zip successfully finalized. Artifact ID 15754962426
+2026-12-03T17:36:22.6688336Z Artifact replay-record has been successfully uploaded! Final size is 1786 bytes. Artifact ID is 15754962426
+2026-12-03T17:36:22.6695653Z Artifact download URL: https://github.com/ryansctt1994-sudo/introspection-twin/actions/runs/47163419293/artifacts/15754962426
+2026-12-03T17:36:22.6936263Z Post job cleanup.
+2026-12-03T17:36:22.7865755Z [command]/usr/bin/git version
+2026-12-03T17:36:22.7923515Z git version 2.56.1
+2026-12-03T17:36:22.7971711Z Temporarily overriding HOME='/home/runner/work/_temp/4f1979bb-37d8-4588-95b6-31a1c0047ef4' before making global git config changes
+2026-12-03T17:36:22.7972788Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T17:36:22.7979317Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/introspection-twin/introspection-twin
+2026-12-03T17:36:22.8033884Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T17:36:22.8078171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T17:36:22.8447538Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T17:36:22.8508855Z http.https://github.com/.extraheader
+2026-12-03T17:36:22.8524497Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T17:36:22.8578245Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T17:36:22.8948422Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T17:36:22.8990473Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T17:36:22.9435875Z Cleaning up orphan processes
+2026-12-03T17:36:22.9845354Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

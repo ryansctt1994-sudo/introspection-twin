@@ -1,0 +1,14 @@
+{
+  "audit_id": "20261204223541Z",
+  "intended_fire_time": null,
+  "intended_fire_time_status": "UNKNOWN_AT_ARRIVAL",
+  "actual_arrival_time": "2026-12-04T22:35:41Z",
+  "actual_arrival_provenance": "First observed assistant audit clock reading from clock__curr_time",
+  "automation_id": "6aeb4f025ee08191a49c3fe7926b6f2e",
+  "scheduler": {
+    "scheduled_for": null,
+    "started_at": null,
+    "reported_last_run_time": null,
+    "detailed_history_status": "PENDING_LOOKUP"
+  }
+}
