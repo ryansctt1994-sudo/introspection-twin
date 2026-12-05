@@ -133,19 +133,32 @@ class ScheduleLiveness(unittest.TestCase):
         self.assertIn('"' + POLICY["cron_utc"] + '"', lines[0])
 
     def test_committed_policy_accepts_observed_delivery_delay(self):
-        # 2026-11-23: the scheduled run was created 10 h 49 min 27 s after its slot,
-        # the largest delay observed from 2026-11-04 to 2026-11-24.
-        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=10, minutes=49, seconds=27)),
-                         updated_at=checker.iso(DUE + timedelta(hours=10, minutes=53, seconds=10)))
-        now = DUE + timedelta(hours=13, minutes=2)
+        # 2026-12-01: the scheduled run was created 21 h 30 min after its slot,
+        # the largest delay observed from 2026-11-04 to 2026-12-04.
+        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=21, minutes=30)),
+                         updated_at=checker.iso(DUE + timedelta(hours=21, minutes=34)))
+        now = DUE + timedelta(hours=23, minutes=32)
         self.assertEqual(checker.evaluate(POLICY, DUE, now, self.observation)["status"],
                          "COMPLETED_ON_TIME")
 
     def test_committed_policy_still_flags_beyond_window(self):
-        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=12, minutes=1)))
-        now = DUE + timedelta(hours=13, minutes=2)
+        self.run_fixture(created_at=checker.iso(DUE + timedelta(hours=23, minutes=1)))
+        now = DUE + timedelta(hours=23, minutes=32)
         self.assertEqual(checker.evaluate(POLICY, DUE, now, self.observation)["status"],
                          "LATE_RUN")
+
+    def test_arrival_window_ends_before_next_slot(self):
+        self.assertLess(POLICY["arrival_grace_seconds"], 24 * 3600)
+
+    def test_late_watchdog_still_audits_the_slot_whose_deadline_passed(self):
+        slot = DUE + timedelta(days=7)
+        deadline = slot + timedelta(seconds=POLICY["completion_grace_seconds"])
+        self.assertEqual(checker.audit_slot(POLICY, deadline + timedelta(minutes=2)), slot)
+        # Delivered almost a day late, after the next slot has fired: still this slot.
+        self.assertEqual(checker.audit_slot(POLICY, deadline + timedelta(hours=23, minutes=50)), slot)
+        # Before this slot's deadline, the watchdog audits the previous slot, never a slot not yet due.
+        self.assertEqual(checker.audit_slot(POLICY, deadline - timedelta(minutes=1)),
+                         slot - timedelta(days=1))
 
     def test_watchdog_runs_after_committed_completion_deadline(self):
         cron = (ROOT / ".github/workflows/schedule-liveness.yml").read_text()
