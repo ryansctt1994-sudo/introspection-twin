@@ -90,7 +90,9 @@ Case 10 is the point: `collectAxioms` cannot see what the kernel never checked. 
 
 Run on the author's machine; the externally reported replay of 2026-10-04 confirmed `lake build` and
 the hostile suite; it is not admitted as portfolio-independent evidence without a qualifying witness receipt but did not have lean4checker installed. `.github/workflows/ci.yml` runs the
-same replay on your runner and uploads a record naming the commit and toolchain.
+same replay on your runner and uploads a record naming the commit and toolchain. On push and
+scheduled runs a passing record is also signed with a GitHub artifact attestation; check one with
+`gh attestation verify replay-record.txt --repo ryansctt1994-sudo/introspection-twin`.
 
 ```
 Honest modules (must replay):     10 / 10 replay ok   (discovered from the source tree)
