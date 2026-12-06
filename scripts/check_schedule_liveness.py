@@ -39,6 +39,15 @@ def expected_slot(policy, now):
     return max(due, timestamp(policy["first_expected_at"]))
 
 
+def audit_slot(policy, now):
+    """Latest slot whose completion deadline has passed.
+
+    The watchdog is itself a scheduled workflow and GitHub can deliver it hours late,
+    so it picks its slot from the deadline rather than from the wall clock.
+    """
+    return expected_slot(policy, now - timedelta(seconds=policy["completion_grace_seconds"]))
+
+
 def api_json(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "replay-liveness-v1"}
     if os.environ.get("GITHUB_TOKEN"):
@@ -152,14 +161,14 @@ def evaluate(policy, due, now, observation):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--policy", default=".github/replay-schedule.json")
-    parser.add_argument("--expected-at", help="explicit UTC slot; default is most recent configured slot")
+    parser.add_argument("--expected-at", help="explicit UTC slot; default is the latest slot whose completion deadline has passed")
     parser.add_argument("--output", default="schedule-liveness.json")
     args = parser.parse_args()
     now = datetime.now(UTC)
     try:
         raw = Path(args.policy).read_bytes()
         policy = json.loads(raw)
-        due = timestamp(args.expected_at) if args.expected_at else expected_slot(policy, now)
+        due = timestamp(args.expected_at) if args.expected_at else audit_slot(policy, now)
         observation = collect(policy, due, now) if now >= due else {}
         result = evaluate(policy, due, now, observation)
         result["policy_sha256"] = hashlib.sha256(raw).hexdigest()
