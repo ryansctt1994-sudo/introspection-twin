@@ -2,6 +2,8 @@
 # Tests the same replay gate invoked in CI, without requiring the Lean toolchain.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The gate reads FRESH from the environment; keep these controls independent of the caller's value.
+unset FRESH
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
